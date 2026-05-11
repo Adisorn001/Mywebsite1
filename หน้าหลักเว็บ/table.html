@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตารางเรียน</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #21262d;
+    --border: rgba(255,255,255,0.09);
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --mon: #58a6ff;
+    --tue: #f78166;
+    --wed: #56d364;
+    --thu: #d2a8ff;
+    --fri: #ffa657;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 28px 16px 48px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+
+.back-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-bottom: 22px; padding: 7px 16px;
+    border-radius: 99px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted);
+    font-family: 'Sarabun', sans-serif; font-size: 13px;
+    cursor: pointer; text-decoration: none;
+    transition: color .2s, border-color .2s;
+}
+.back-btn:hover { color: var(--text); border-color: rgba(255,255,255,.2); }
+
+.header { text-align: center; margin-bottom: 28px; animation: fadeD .7s both; }
+@keyframes fadeD { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:none} }
+.tag {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--muted);
+    border: 1px solid var(--border); padding: 4px 14px;
+    border-radius: 99px; margin-bottom: 12px;
+}
+h1 {
+    font-size: clamp(22px,5vw,36px); font-weight: 800;
+    background: linear-gradient(90deg,#58a6ff,#d2a8ff,#ffa657);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.sub { margin-top: 6px; color: var(--muted); font-size: 13px; }
+
+.legend {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center; margin-bottom: 22px;
+}
+.li { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); }
+.ld { width:10px; height:10px; border-radius:50%; }
+
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+    animation: fadeU .7s .1s both;
+}
+@keyframes fadeU { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+
+table {
+    width: 100%; min-width: 860px;
+    border-collapse: collapse;
+    background: var(--surface);
+}
+
+thead th {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    text-align: center; padding: 11px 8px;
+    white-space: nowrap;
+}
+thead th:last-child { border-right: none; }
+thead tr:first-child th {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; color: var(--muted); text-transform: uppercase;
+}
+thead tr:last-child th {
+    font-size: 11px; font-weight: 400; color: var(--muted);
+    padding: 5px 8px 9px;
+    border-bottom: 2px solid var(--border);
+}
+
+tbody tr { border-bottom: 1px solid var(--border); }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: rgba(255,255,255,.025); }
+
+td {
+    padding: 12px 8px; text-align: center;
+    vertical-align: middle; font-size: 12.5px;
+    line-height: 1.5; border-right: 1px solid var(--border);
+}
+td:last-child { border-right: none; }
+
+.dl {
+    font-weight: 800; font-size: 14px; min-width: 80px;
+    position: sticky; left: 0; z-index: 2;
+    background: var(--surface2);
+    border-right: 1px solid var(--border) !important;
+}
+.row-mon .dl { color:var(--mon); background:linear-gradient(90deg,rgba(88,166,255,.18),var(--surface2)); }
+.row-tue .dl { color:var(--tue); background:linear-gradient(90deg,rgba(247,129,102,.18),var(--surface2)); }
+.row-wed .dl { color:var(--wed); background:linear-gradient(90deg,rgba(86,211,100,.18),var(--surface2)); }
+.row-thu .dl { color:var(--thu); background:linear-gradient(90deg,rgba(210,168,255,.18),var(--surface2)); }
+.row-fri .dl { color:var(--fri); background:linear-gradient(90deg,rgba(255,166,87,.18),var(--surface2)); }
+
+.row-mon td.c { background:rgba(88,166,255,.055); }
+.row-tue td.c { background:rgba(247,129,102,.055); }
+.row-wed td.c { background:rgba(86,211,100,.055); }
+.row-thu td.c { background:rgba(210,168,255,.055); }
+.row-fri td.c { background:rgba(255,166,87,.055); }
+
+.s { font-weight: 600; color: var(--text); margin-bottom: 2px; font-size: 12.5px; }
+.t { font-size: 11px; color: var(--muted); }
+
+.brk-cell {
+    background: rgba(255,255,255,.02) !important;
+    color: var(--muted); font-size: 11px; font-weight: 600;
+    letter-spacing: 1.5px; text-align: center;
+    white-space: nowrap;
+    border-left: 1px dashed rgba(255,255,255,.12);
+    border-right: 1px dashed rgba(255,255,255,.12);
+}
+
+.empty { color: var(--muted); opacity: .2; font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="back-btn" href="index.html">← กลับหน้าหลัก</a>
+
+<div class="header">
+    <div class="tag">📅 ตารางเรียน</div>
+    <h1>ชั้น ม.6/2</h1>
+    <p class="sub">ภาคเรียนที่ 1 · ปีการศึกษา 2569</p>
+</div>
+
+<div class="legend">
+    <div class="li"><div class="ld" style="background:var(--mon)"></div>วันจันทร์</div>
+    <div class="li"><div class="ld" style="background:var(--tue)"></div>วันอังคาร</div>
+    <div class="li"><div class="ld" style="background:var(--wed)"></div>วันพุธ</div>
+    <div class="li"><div class="ld" style="background:var(--thu)"></div>วันพฤหัสบดี</div>
+    <div class="li"><div class="ld" style="background:var(--fri)"></div>วันศุกร์</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+    <tr>
+        <th>คาบที่</th>
+        <th>1</th><th>2</th><th>3</th><th>4</th>
+        <th>5</th><th>6</th><th>7</th><th>8</th>
+    </tr>
+    <tr>
+        <th>เวลา</th>
+        <th>09.00–09.50</th>
+        <th>09.50–10.40</th>
+        <th>10.40–11.30</th>
+        <th>11.30–12.30</th>
+        <th>12.30–13.20</th>
+        <th>13.20–14.10</th>
+        <th>14.10–15.00</th>
+        <th>15.10–15.50</th>
+    </tr>
+</thead>
+<tbody>
+
+<!-- จันทร์ -->
+<tr class="row-mon">
+    <td class="dl">จันทร์</td>
+    <td class="c"><div class="s">ออกแบบศิลป์6</div><div class="t">ครูจักรกฤษณ์</div></td>
+    <td class="c"><div class="s">รำไทย5</div><div class="t">ครูสุมณฑา</div></td>
+    <td class="c"><div class="s">อังกฤษรอบรู้5</div><div class="t">ครูอริยวรรธก์</div></td>
+    <td class="brk-cell" rowspan="5">พักกลางวัน</td>
+    <td class="c"><div class="s">วิทย์โลก</div><div class="t">ครูจารุวรรณ</div></td>
+    <td class="c"><div class="s">หน้าที่พลเมือง</div><div class="t">ครูนพมาศ</div></td>
+    <td class="c"><div class="s">ดนตรี1</div><div class="t">ครูสุมณฑา</div></td>
+    <td class="c"><div class="s">คณิตศาสตร์5</div><div class="t">ครูจรีรัตน์</div></td>
+</tr>
+
+<!-- อังคาร -->
+<tr class="row-tue">
+    <td class="dl">อังคาร</td>
+    <td class="c"><div class="s">คณิตช่าง5</div><div class="t">ครูจุฬาลัย</div></td>
+    <td class="c"><div class="s">งานไฟฟ้า5</div><div class="t">ครูวิศรุต</div></td>
+    <td class="c"><div class="s">การงาน</div><div class="t">ครูกรรณิกา</div></td>
+    <td class="c" colspan="3" style="background:rgba(247,129,102,.1);"><div class="s">ชุมนุม</div><div class="t"></div></td>
+    <td class="c"><div class="s">แนะแนว</div><div class="t">ครูจุฬาลัย</div></td>
+</tr>
+
+<!-- พุธ -->
+<tr class="row-wed">
+    <td class="dl">พุธ</td>
+    <td class="c" colspan="2"><div class="s">พัฒนาเว็บไซต์1</div><div class="t">ครูประภัสสร</div></td>
+    <td class="c"><div class="s">สังคม</div><div class="t">ครูชลลดา</div></td>
+    <td class="c"><div class="s">สุขศึกษา</div><div class="t">ครูพิมลมาศ</div></td>
+    <td class="c"><div class="s">อังกฤษรอบรู้5</div><div class="t">ครูอริยวรรธก์</div></td>
+    <td class="c"><div class="s">ภาษาไทย</div><div class="t">ครูอาจรีย์</div></td>
+    <td class="c"><div class="s">งานไฟฟ้า15</div><div class="t">ครูวิศรุต</div></td>
+</tr>
+
+<!-- พฤหัสบดี -->
+<tr class="row-thu">
+    <td class="dl">พฤหัสบดี</td>
+    <td class="c"><div class="s">คณิตช่าง5</div><div class="t">จุฬาลัย</div></td>
+    <td class="c"><div class="s">อังกฤษ</div><div class="t">ครูภคปภา</div></td>
+    <td class="c"><div class="s">ประวัติศาสตร์5</div><div class="t">ครูชลลดา</div></td>
+    <td class="c"><div class="s">รำไทย5</div><div class="t">ครูสุมณฑา</div></td>
+    <td class="c" colspan="2"><div class="s">ออกแบบประยุกต์ศิลป์5</div><div class="t">ครูจักรกฤษณ์</div></td>
+    <td class="c"><div class="s">งานไฟฟ้า5</div><div class="t">ครูวิศรุต</div></td>
+</tr>
+
+<!-- ศุกร์ -->
+<tr class="row-fri">
+    <td class="dl">ศุกร์</td>
+    <td class="c"><div class="s">ออกแบบประยุกต์ศิลป์5</div><div class="t">ครูจักรกฤษณ์</div></td>
+    <td class="c"><div class="s">คณิตศาสตร์5</div><div class="t">ครูจรีรัตน์</div></td>
+    <td class="c"><div class="s">อังกฤษ</div><div class="t">ครูภคปภา</div></td>
+    <td class="c"><div class="s">อังกฤษรอบรู้5</div><div class="t">ครูอริยวรรธก์</div></td>
+    <td class="c"><div class="s">วิทย์คำนวณ</div><div class="t">ครูประภัสสร</div></td>
+    <td class="c"><div class="s">สังคม</div><div class="t">ครูชลลดา</div></td>
+    <td class="c"><div class="s">ภาษาไทย</div><div class="t">ครูอาจรีย์</div></td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+</div>
+</body>
+</html>

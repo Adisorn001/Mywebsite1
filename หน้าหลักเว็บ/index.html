@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบดูคะแนน</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #6c63ff;
+    --accent: #ff6584;
+    --teal: #43e3c8;
+    --dark: #1a1a2e;
+    --card-bg: rgba(255, 255, 255, 0.12);
+}
+
+body {
+    font-family: 'Sarabun', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: var(--dark);
+    position: relative;
+}
+
+/* ---- Animated gradient background ---- */
+.bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse at 20% 20%, #6c63ff55 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, #ff658466 0%, transparent 60%),
+        radial-gradient(ellipse at 60% 10%, #43e3c844 0%, transparent 55%),
+        linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    animation: bgShift 10s ease-in-out infinite alternate;
+}
+
+@keyframes bgShift {
+    0%   { filter: hue-rotate(0deg) brightness(1); }
+    100% { filter: hue-rotate(25deg) brightness(1.15); }
+}
+
+/* ---- Floating orbs ---- */
+.orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.35;
+    animation: float linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.orb1 { width: 320px; height: 320px; background: #6c63ff; top: -80px; left: -60px; animation-duration: 18s; }
+.orb2 { width: 250px; height: 250px; background: #ff6584; bottom: -60px; right: -40px; animation-duration: 14s; animation-delay: -5s; }
+.orb3 { width: 180px; height: 180px; background: #43e3c8; top: 40%; left: 60%; animation-duration: 22s; animation-delay: -9s; }
+
+@keyframes float {
+    0%   { transform: translate(0, 0) scale(1); }
+    33%  { transform: translate(30px, -40px) scale(1.05); }
+    66%  { transform: translate(-20px, 30px) scale(0.95); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+/* ---- Stars / particles ---- */
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50%       { opacity: 0.8; transform: scale(1.4); }
+}
+
+/* ---- Card ---- */
+.container {
+    position: relative;
+    z-index: 10;
+    width: 380px;
+    padding: 44px 36px 36px;
+    border-radius: 28px;
+    background: var(--card-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow:
+        0 8px 40px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.25);
+    text-align: center;
+    animation: cardIn 0.8s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---- Heading ---- */
+h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 12px rgba(108,99,255,0.5);
+}
+
+.subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ---- Divider ---- */
+.divider {
+    width: 48px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--teal));
+    border-radius: 99px;
+    margin: 0 auto 28px;
+}
+
+/* ---- Buttons ---- */
+.btn-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+a { text-decoration: none; }
+
+button {
+    width: 100%;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.12);
+}
+
+button:hover::after { background: rgba(255,255,255,0.08); }
+button:active { transform: translateY(0); }
+
+.btn-score {
+    background: linear-gradient(135deg, #6c63ff, #4facfe);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(108,99,255,0.45);
+}
+
+.btn-table {
+    background: linear-gradient(135deg, #43e3c8, #00b4d8);
+    color: #0f2027;
+    box-shadow: 0 6px 20px rgba(67,227,200,0.35);
+}
+
+.btn-login {
+    background: linear-gradient(135deg, #ff6584, #ff4069);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(255,101,132,0.4);
+}
+
+.btn-icon {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.btn-label { flex: 1; text-align: left; }
+
+.btn-arrow {
+    font-size: 18px;
+    opacity: 0.7;
+    transition: transform 0.2s;
+}
+
+button:hover .btn-arrow { transform: translateX(4px); opacity: 1; }
+
+/* ---- Footer ---- */
+.footer {
+    margin-top: 28px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background layers -->
+<div class="bg"></div>
+
+<div class="stars" id="stars"></div>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- Card -->
+<div class="container">
+
+    <h1>📚 ระบบต่างๆ</h1>
+    <div class="subtitle">Student Portal</div>
+    <div class="divider"></div>
+
+    <div class="btn-wrap">
+        <a href="score.html">
+            <button class="btn-score">
+                <span class="btn-icon">🏆</span>
+                <span class="btn-label">เข้าสู่หน้าคะแนน</span>
+                <span class="btn-arrow">›</span>
+            </button>
+        </a>
+
+        <a href="table.html">
+            <button class="btn-table">
+                <span class="btn-icon">📅</span>
+                <span class="btn-label">ดูตารางเรียน</span>
+                <span class="btn-arrow">›</span>
+            </button>
+        </a>
+
+        <a href="login.html">
+            <button class="btn-login">
+                <span class="btn-icon">🔐</span>
+                <span class="btn-label">เข้าสู่ระบบ</span>
+                <span class="btn-arrow">›</span>
+            </button>
+        </a>
+    </div>
+
+    <div class="footer">School System · 2026</div>
+
+</div>
+
+<script>
+// Generate twinkling stars
+const container = document.getElementById('stars');
+for (let i = 0; i < 90; i++) {
+    const s = document.createElement('div');
+    s.classList.add('star');
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        top: ${Math.random() * 100}%;
+        left: ${Math.random() * 100}%;
+        animation-duration: ${Math.random() * 3 + 2}s;
+        animation-delay: ${Math.random() * 5}s;
+    `;
+    container.appendChild(s);
+}
+</script>
+
+</body>
+</html>
